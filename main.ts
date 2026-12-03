@@ -38,7 +38,7 @@ if("<=>".includes(o[0])){let c=cp(a,b);return[!c,c<0,c>0,!!c,c<=0,c>=0]["=  <  >
 if(X(a=tn(a)))return a;if(X(b=tn(b)))return b;
 if(o=="/"&&b===0)return DE;
 if(o=="^"&&a===0)return !b?UE:b<0?DE:0;
-let r=o=="^"?a**b:eval(a+o+b);return isFinite(r)?r||0:UE;}
+let r=o=="^"?a**b:eval(a+o+"("+b+")");return isFinite(r)?r||0:UE;}
 ag=n=>n[0]=="g"?rg(cn(n)).map(vl):n[0]=="r"?[vl(n[1])]:[ev(n)]
 sm=(g,m)=>{let s=0,c=0,a=1/0,b=-a,o="";for(let x of g){let f="rg".includes(x[0]);for(let v of ag(x)){let n=typeof v=="number";if(X(v)){if(m==4)continue;return v}if(m==4){if(n||!f&&(v===true||v===false||typeof v=="string"&&!X(tn(v))))c++;continue}if(m==5){o+=tt(v);continue}let y=n?v:f?null:tn(v);if(y==null)continue;if(X(y))return y;s+=y;c++;if(y<a)a=y;if(y>b)b=y}}return m==5?o:m==4?c:m==1?c?s/c:DE:m==2?c?a:0:m==3?c?b:0:isFinite(s)?s:UE}
 lu=g=>{let v=ev(g[0]);if(X(v))return v;if(v==null)return AE;let t=g[1];if(!"gr".includes(t[0]))return VE;return[v,cn(t)]}
